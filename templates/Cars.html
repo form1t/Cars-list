@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2575fc;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        input, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1a5fd0;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 600px;
+            margin: auto;
+        }
+        li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cars</h1>
+    <form method="post">
+        <input type="text" name="name" placeholder="Car name" required>
+        <input type="text" name="color" placeholder="Color" required>
+        <input type="number" name="number" placeholder="Number" required>
+        <input type="number" name="price" placeholder="Price" required>
+        <button type="submit">Add Car</button>
+    </form>
+    <h2>Cars List</h2>
+    <ul>
+        {% for car in cars %}
+        <li>{{ car['name'] }} — {{ car['color'] }} — {{ car['number'] }} — ${{ car['price'] }}</li>
+        {% endfor %}
+    </ul>
+    <a class="back" href="{{ url_for('home') }}">⬅ Back to Home</a>
+</body>
+</html>
